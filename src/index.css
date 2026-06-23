@@ -1,0 +1,27 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #C9C1B8;
+  color: #1A1A1A;
+  font-family: 'Anton', sans-serif;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar {
+  width: 3px;
+}
+::-webkit-scrollbar-track {
+  background: #BEB6AC;
+}
+::-webkit-scrollbar-thumb {
+  background: #F40009;
+  border-radius: 2px;
+}

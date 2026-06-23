@@ -1,0 +1,456 @@
+/* ── Layout ── */
+.app {
+  width: 100%;
+  background: #C9C1B8;
+}
+
+/* ── Scroll driver ── */
+.scroll-driver {
+  height: 500vh;
+}
+
+/* ── Sticky full-viewport scene ── */
+.sticky-scene {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+/* ── coca.svg background — behind the canvas ── */
+.bg-svg-wrapper {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.bg-svg {
+  width: 55%;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  mix-blend-mode: multiply;
+}
+
+/* Pepsi logo stacked on top of Coca-Cola logo, both centred */
+.bg-svg-pepsi {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 28%;
+}
+
+/* ── Three.js canvas — transparent, above SVG ── */
+.canvas-wrapper {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.canvas-wrapper canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Soft light vignette at edges — sits above canvas (z:2) */
+.vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 35%,
+    rgba(180, 172, 162, 0.45) 70%,
+    rgba(165, 157, 147, 0.82) 100%
+  );
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Red hairline at top */
+.top-accent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(to right, transparent, #F40009 30%, #F40009 70%, transparent);
+  z-index: 30;
+}
+
+/* ── Hero text — left side ── */
+.hero-content {
+  position: absolute;
+  left: 8%;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  width: 48%;
+  pointer-events: none;
+  user-select: none;
+}
+
+.brand-label {
+  display: block;
+  font-size: clamp(0.65rem, 1.1vw, 0.95rem);
+  letter-spacing: 0.6em;
+  color: #F40009;
+  text-transform: uppercase;
+  margin-bottom: 1.8rem;
+  opacity: 0; /* GSAP controls */
+}
+
+.hero-title {
+  font-family: 'Anton', sans-serif;
+  font-size: clamp(4.5rem, 12vw, 15rem);
+  line-height: 0.88;
+  text-transform: uppercase;
+  color: #1A1A1A;
+  letter-spacing: -0.01em;
+  opacity: 0; /* GSAP controls */
+}
+
+.hero-subtitle {
+  margin-top: 2.5rem;
+  font-size: clamp(0.65rem, 1.1vw, 0.95rem);
+  letter-spacing: 0.28em;
+  color: #888888;
+  text-transform: uppercase;
+  opacity: 0; /* GSAP controls */
+}
+
+/* ── Right text ── */
+.right-content {
+  position: absolute;
+  right: 8%;
+  top: 50%;
+  transform: translateY(-50%);
+  text-align: right;
+  width: 38%;
+  z-index: 10;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0; /* GSAP controls */
+}
+
+.right-label {
+  display: block;
+  font-size: clamp(0.6rem, 1vw, 0.85rem);
+  letter-spacing: 0.55em;
+  color: #F40009;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+
+.right-title {
+  font-family: 'Anton', sans-serif;
+  font-size: clamp(3rem, 7vw, 9rem);
+  line-height: 0.9;
+  text-transform: uppercase;
+  color: #1A1A1A;
+  letter-spacing: -0.01em;
+}
+
+/* ── Masked word-reveal primitives ── */
+.reveal-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.2em;
+}
+
+.reveal-word-mask {
+  display: inline-block;
+  overflow: hidden;
+  /* a little breathing room so rotation/descenders aren't clipped */
+  padding: 0.08em 0.04em 0.14em;
+  margin: -0.08em -0.04em -0.14em;
+}
+
+.reveal-word {
+  display: inline-block;
+  will-change: transform;
+}
+
+.right-body {
+  margin-top: 2rem;
+  font-size: clamp(0.65rem, 1.05vw, 0.9rem);
+  letter-spacing: 0.12em;
+  line-height: 2;
+  color: #888888;
+  text-transform: uppercase;
+}
+
+.right-divider {
+  width: 36px;
+  height: 2px;
+  background: #F40009;
+  margin: 2rem 0 0 auto;
+  opacity: 0.8;
+}
+
+/* ── Phase 3: centred text (can flies out behind it) ── */
+.phase3-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  width: 70%;
+  z-index: 10;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0; /* GSAP controls */
+}
+
+/* Centre the phase-3 label since its wrapper is now flex-centred type */
+.phase3-content .reveal-line {
+  justify-content: center;
+}
+
+/* give the two title lines breathing room so they don't clutter */
+.phase3-content .reveal-line + .reveal-line {
+  margin-top: 0.12em;
+}
+
+.phase3-label {
+  display: block;
+  font-size: clamp(0.6rem, 1vw, 0.85rem);
+  letter-spacing: 0.6em;
+  color: #F40009;
+  text-transform: uppercase;
+  margin-bottom: 1.2rem;
+}
+
+.phase3-title {
+  font-family: 'Anton', sans-serif;
+  font-size: clamp(3rem, 7.5vw, 9.5rem);
+  line-height: 1.02;
+  text-transform: uppercase;
+  color: #1A1A1A;
+  letter-spacing: -0.01em;
+}
+
+.phase3-body {
+  margin-top: 1.8rem;
+  font-size: clamp(0.65rem, 1.05vw, 0.9rem);
+  letter-spacing: 0.18em;
+  line-height: 2;
+  color: #777777;
+  text-transform: uppercase;
+}
+
+.phase3-divider {
+  width: 36px;
+  height: 2px;
+  background: #F40009;
+  margin: 1.8rem auto 0;
+  opacity: 0.8;
+}
+
+/* ── Scroll hint ── */
+.scroll-hint {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 8%;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  color: #AAAAAA;
+  font-size: 0.6rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  pointer-events: none;
+  opacity: 0; /* GSAP controls */
+}
+
+.scroll-line {
+  width: 60px;
+  height: 1px;
+  background: linear-gradient(to right, #F40009, transparent);
+  animation: pulseLine 2.5s ease-in-out infinite;
+}
+
+@keyframes pulseLine {
+  0%, 100% { opacity: 0.4; transform: scaleX(0.6); transform-origin: left; }
+  50%       { opacity: 1;   transform: scaleX(1);   transform-origin: left; }
+}
+
+/* ── Bottom section ── */
+.bottom-section {
+  position: relative;
+  height: 92vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-top: 1px solid rgba(244, 0, 9, 0.25);
+  background: #BDB5AB;
+  overflow: hidden;
+  cursor: crosshair;
+}
+
+.bottom-content {
+  text-align: center;
+  opacity: 0;
+}
+
+.est-label {
+  font-size: clamp(0.6rem, 1vw, 0.85rem);
+  letter-spacing: 0.7em;
+  color: #AAAAAA;
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+}
+
+.est-year {
+  font-family: 'Anton', sans-serif;
+  font-size: clamp(5rem, 14vw, 13rem);
+  color: #F40009;
+  letter-spacing: 0.05em;
+  line-height: 1;
+}
+
+.flavors-title {
+  font-family: 'Anton', sans-serif;
+  font-size: clamp(2.6rem, 7vw, 7rem);
+  line-height: 0.92;
+  color: #F40009;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+/* ── Credits particle section ── */
+.particle-section {
+  position: relative;
+  height: 100vh;
+  background: #BDB5AB;
+  border-top: 1px solid rgba(244, 0, 9, 0.25);
+  overflow: hidden;
+}
+
+.particle-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.particle-canvas canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.particle-heading {
+  position: absolute;
+  left: 8%;
+  bottom: 3%;
+  z-index: 2;
+  pointer-events: none;
+  user-select: none;
+}
+
+.particle-label {
+  display: block;
+  font-size: clamp(0.6rem, 1vw, 0.85rem);
+  letter-spacing: 0.6em;
+  color: #F40009;
+  text-transform: uppercase;
+  margin-bottom: 1.2rem;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.particle-title {
+  font-family: 'Anton', sans-serif;
+  font-size: clamp(2.2rem, 5.5vw, 5.5rem);
+  line-height: 0.95;
+  color: #1A1A1A;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+
+/* masked line reveal */
+.pt-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+
+.pt-line {
+  display: block;
+  transform: translateY(115%);
+  transition: transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.particle-divider {
+  width: 40px;
+  height: 2px;
+  background: #F40009;
+  margin: 1.8rem 0 0;
+  opacity: 0.8;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.6s ease 0.55s;
+}
+
+/* ── reveal when section enters view ── */
+.particle-heading.is-visible .particle-label {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.05s;
+}
+
+.particle-heading.is-visible .pt-line {
+  transform: translateY(0);
+}
+.particle-heading.is-visible .pt-mask:nth-child(1) .pt-line { transition-delay: 0.12s; }
+.particle-heading.is-visible .pt-mask:nth-child(2) .pt-line { transition-delay: 0.24s; }
+
+.particle-heading.is-visible .particle-divider {
+  transform: scaleX(1);
+}
+
+/* ── Cursor flavour trail ── */
+.image-trailer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.flavor-trail-img {
+  position: absolute;
+  width: 180px;
+  height: 240px;
+  object-fit: cover;
+  border-radius: 6px;
+  opacity: 0;
+  pointer-events: none;
+  transform-origin: center;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.28);
+}
+
+.est-tagline {
+  margin-top: 1.5rem;
+  font-size: clamp(0.6rem, 1vw, 0.85rem);
+  letter-spacing: 0.25em;
+  color: #AAAAAA;
+  text-transform: uppercase;
+}
+
+.red-divider {
+  width: 40px;
+  height: 2px;
+  background: #F40009;
+  margin: 2rem auto 0;
+  opacity: 0.7;
+}
